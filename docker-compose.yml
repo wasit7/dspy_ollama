@@ -1,0 +1,55 @@
+# Use a modern version of the Docker Compose file format.
+version: '3.8'
+
+# Define the services (containers) that make up our application.
+services:
+  # The Ollama service is responsible for running the local LLM.
+  ollama:
+    # Use the official Ollama image from Docker Hub.
+    image: ollama/ollama
+    container_name: ollama
+    # Map port 11434 on the host to port 11434 in the container.
+    # This allows you to interact with the Ollama API from your host machine if needed.
+    ports:
+      - "11434:11434"
+    # Use a named volume to persist the downloaded LLM models.
+    # This is crucial, as models are large and re-downloading them every time is impractical.
+    # The data will be stored in a Docker-managed volume named 'ollama_data'.
+    volumes:
+      - ollama_data:/root/.ollama
+    # Connect this service to our custom network.
+    networks:
+      - dspy_net
+
+  # The Jupyter service provides our Python development environment.
+  jupyter:
+    # Build the Jupyter image from the Dockerfile in the current directory.
+    build:.
+    container_name: jupyter_dspy
+    # Map port 8888 on the host to port 8888 in the container for accessing Jupyter Lab.
+    ports:
+      - "8888:8888"
+    # Add the environment variable to set a static token for convenience.[1]
+    environment:
+      - JUPYTER_TOKEN=dspy-workshop
+    # Mount the local './src' directory into the container's working directory.
+    # This allows you to edit the tutorial files on your host machine and have the changes
+    # immediately reflected inside the container, enabling a live-editing workflow.
+    volumes:
+      -./src:/home/jovyan/work/src
+    # This ensures that the Ollama container is started and healthy before this container starts.
+    depends_on:
+      - ollama
+    # Connect this service to our custom network.
+    networks:
+      - dspy_net
+
+# Define the custom network that allows our containers to communicate with each other by name.
+# The Jupyter container can reach the Ollama container at the hostname 'ollama'.
+networks:
+  dspy_net:
+    driver: bridge
+
+# Define the named volume for persisting Ollama's data.
+volumes:
+  ollama_data:
