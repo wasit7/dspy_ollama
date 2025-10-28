@@ -59,6 +59,7 @@ Once inside Jupyter Lab, you will see a src directory in the file browser on the
 ## Project Structure
 The project is organized as follows:
 
+```bash
 dspy-ollama-workshop/
 ├── docker-compose.yml
 ├── Dockerfile
@@ -68,7 +69,7 @@ dspy-ollama-workshop/
     ├── 02_core_concepts.py
     ├── 03_building_an_agent.py
     └── 04_optimization.py
-
+```
 
 ## Shutting Down
 When you are finished with the workshop, you can stop and remove the containers with a single command:
