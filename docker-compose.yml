@@ -1,5 +1,5 @@
 # Use a modern version of the Docker Compose file format.
-version: '3.8'
+# version: '3.8'
 
 # Define the services (containers) that make up our application.
 services:
@@ -24,7 +24,7 @@ services:
   # The Jupyter service provides our Python development environment.
   jupyter:
     # Build the Jupyter image from the Dockerfile in the current directory.
-    build:.
+    build: .
     container_name: jupyter_dspy
     # Map port 8888 on the host to port 8888 in the container for accessing Jupyter Lab.
     ports:
@@ -36,7 +36,7 @@ services:
     # This allows you to edit the tutorial files on your host machine and have the changes
     # immediately reflected inside the container, enabling a live-editing workflow.
     volumes:
-      -./src:/home/jovyan/work/src
+      - ./src:/home/jovyan/work/src
     # This ensures that the Ollama container is started and healthy before this container starts.
     depends_on:
       - ollama
